@@ -1,0 +1,286 @@
+/* ── Reset ─────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Body ──────────────────────────────────── */
+body {
+  background: linear-gradient(155deg, #EAF6FF 0%, #FFF8E7 100%);
+  min-height: 100vh;
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Background Clouds ─────────────────────── */
+.cloud {
+  position: fixed;
+  background: #fff;
+  border-radius: 50px;
+  opacity: 0.55;
+  filter: blur(3px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.c1 {
+  width: 240px;
+  height: 70px;
+  top: 20px;
+  left: -20px;
+  animation: dr 20s ease-in-out infinite;
+}
+
+.c2 {
+  width: 170px;
+  height: 52px;
+  top: 52px;
+  right: 44px;
+  animation: dr 26s ease-in-out infinite reverse;
+}
+
+.c3 {
+  width: 140px;
+  height: 44px;
+  top: 85px;
+  left: 38%;
+  animation: dr 22s ease-in-out infinite 4s;
+}
+
+@keyframes dr {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(25px); }
+}
+
+/* ── Glow Circles ──────────────────────────── */
+.gc {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gcg {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, #FFF3B077 0%, transparent 70%);
+  top: -90px;
+  right: -70px;
+}
+
+.gcm {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, #D4F5E977 0%, transparent 70%);
+  bottom: -70px;
+  left: -70px;
+}
+
+/* ── Left Gold Strip ───────────────────────── */
+.strip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background: linear-gradient(to bottom, #F9C74F, #F3A600);
+  border-radius: 0 4px 4px 0;
+  z-index: 2;
+}
+
+/* ── Game Title ────────────────────────────── */
+#gtitle {
+  position: relative;
+  z-index: 10;
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: #2980B9;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 2px 2px 0 rgba(74, 173, 232, 0.18);
+}
+
+#gtitle .g {
+  color: #F3A600;
+}
+
+/* ── HUD Bar ───────────────────────────────── */
+#hud {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+.hc {
+  background: rgba(255, 255, 255, 0.93);
+  border-radius: 50px;
+  padding: 6px 18px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.09);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1rem;
+  color: #2C3E50;
+  border: 2px solid #fff;
+}
+
+.hc .v    { font-size: 1.2rem; color: #F3A600; }
+.hc.lv .v { color: #2980B9; }
+.hc.li .v { color: #E74C3C; letter-spacing: -2px; }
+
+/* ── Canvas Wrapper ────────────────────────── */
+#cwrap {
+  position: relative;
+  z-index: 10;
+}
+
+canvas {
+  display: block;
+  border-radius: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 8px 36px rgba(74, 173, 232, 0.16),
+    0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+/* ── Overlay (Start / Game Over) ───────────── */
+#ov {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: rgba(255, 252, 245, 0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  z-index: 20;
+  backdrop-filter: blur(6px);
+}
+
+.ot {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.5rem;
+  color: #2980B9;
+  line-height: 1;
+  text-shadow: 3px 3px 0 rgba(74, 173, 232, 0.13);
+}
+
+.ot .g { color: #F3A600; }
+
+.os {
+  font-size: 0.95rem;
+  color: #5D6D7E;
+  text-align: center;
+  line-height: 1.75;
+  max-width: 330px;
+}
+
+/* ── Instruction Chips ─────────────────────── */
+.chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 360px;
+}
+
+.chip {
+  background: #fff;
+  border-radius: 10px;
+  padding: 7px 13px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2C3E50;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  border: 1.5px solid #E8F4FD;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ── Big Score on Game Over ────────────────── */
+.obig {
+  font-family: 'Fredoka One', cursive;
+  font-size: 3.8rem;
+  color: #F3A600;
+  text-shadow: 3px 3px 0 rgba(249, 199, 79, 0.22);
+}
+
+/* ── Buttons ───────────────────────────────── */
+.bplay {
+  background: linear-gradient(135deg, #F9C74F, #F3A600);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 13px 50px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.35rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(243, 166, 0, 0.32);
+  transition: transform 0.14s, box-shadow 0.14s;
+  letter-spacing: 1px;
+}
+
+.bplay:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 26px rgba(243, 166, 0, 0.42);
+}
+
+.bagain {
+  background: linear-gradient(135deg, #4AADE8, #2980B9);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 42px;
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(74, 173, 232, 0.32);
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+
+.bagain:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+/* ── Level Up Flash ────────────────────────── */
+#lf {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.1rem;
+  color: #2980B9;
+  background: rgba(255, 255, 255, 0.93);
+  border-radius: 16px;
+  padding: 10px 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.10);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 15;
+}
+
+/* ── Controls Hint ─────────────────────────── */
+#hint {
+  position: relative;
+  z-index: 10;
+  margin-top: 7px;
+  font-size: 0.8rem;
+  color: #7F8C9A;
+  font-weight: 600;
+}
